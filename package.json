@@ -1,0 +1,25 @@
+{
+  "name": "apick-receipt-ocr-batch",
+  "version": "1.0.0",
+  "description": "영수증·문서 OCR 일괄 변환 — 이미지 파일(영수증·문서 사진)을 폴더째 넣으면 글자를 읽어 텍스트 열로 정리합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "receipt-ocr-batch": "bin/receipt-ocr-batch.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/receipt-ocr-batch.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "ocr",
+    "document"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

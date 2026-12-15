@@ -1,0 +1,49 @@
+{
+  "id": "apick-receipt-ocr-batch",
+  "bin": "receipt-ocr-batch",
+  "title": "영수증·문서 OCR 일괄 변환",
+  "description": "이미지 파일(영수증·문서 사진)을 폴더째 넣으면 글자를 읽어 텍스트 열로 정리합니다.",
+  "usage": "<이미지 파일 또는 폴더...>",
+  "input": {
+    "type": "file",
+    "normalize": "none"
+  },
+  "options": [
+    {
+      "name": "doc-type",
+      "help": "문서 종류 힌트"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/ocr",
+      "params": {
+        "doc_type": "{opt.doc-type}"
+      },
+      "files": {
+        "image": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "글자 수",
+      "path": [
+        "text",
+        "result.text",
+        "fullText"
+      ],
+      "fmt": "len"
+    },
+    {
+      "name": "인식 내용",
+      "path": [
+        "text",
+        "result.text",
+        "fullText"
+      ],
+      "fmt": "cut:100"
+    }
+  ]
+}
