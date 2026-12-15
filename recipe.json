@@ -31,6 +31,7 @@
       "name": "글자 수",
       "path": [
         "text",
+        "result.full_text",
         "result.text",
         "fullText"
       ],
@@ -40,6 +41,7 @@
       "name": "인식 내용",
       "path": [
         "text",
+        "result.full_text",
         "result.text",
         "fullText"
       ],
